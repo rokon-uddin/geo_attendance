@@ -18,6 +18,12 @@ import '../../features/attendance/data/datasources/geolocator_location_datasourc
     as _i41;
 import '../../features/attendance/data/datasources/office_location_local_datasource.dart'
     as _i117;
+import '../../features/attendance/data/repositories/attendance_repository_impl.dart'
+    as _i719;
+import '../../features/attendance/data/repositories/location_repository_impl.dart'
+    as _i191;
+import '../../features/attendance/data/repositories/office_location_repository_impl.dart'
+    as _i493;
 import '../../features/attendance/domain/repositories/attendance_repository.dart'
     as _i477;
 import '../../features/attendance/domain/repositories/location_repository.dart'
@@ -58,13 +64,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i41.LocationDataSource>(
       () => _i41.GeolocatorLocationDataSource(),
     );
-    gh.factory<_i532.MarkAttendance>(
-      () => _i532.MarkAttendance(
-        gh<_i3.OfficeLocationRepository>(),
-        gh<_i857.LocationRepository>(),
-        gh<_i477.AttendanceRepository>(),
-        gh<_i76.Clock>(),
+    gh.factory<_i117.OfficeLocationLocalDataSource>(
+      () => _i117.OfficeLocationLocalDataSourceImpl(gh<_i982.AppDatabase>()),
+    );
+    gh.factory<_i857.LocationRepository>(
+      () => _i191.LocationRepositoryImpl(gh<_i41.LocationDataSource>()),
+    );
+    gh.factory<_i673.AttendanceLocalDataSource>(
+      () => _i673.AttendanceLocalDataSourceImpl(gh<_i982.AppDatabase>()),
+    );
+    gh.factory<_i3.OfficeLocationRepository>(
+      () => _i493.OfficeLocationRepositoryImpl(
+        gh<_i117.OfficeLocationLocalDataSource>(),
       ),
+    );
+    gh.factory<_i477.AttendanceRepository>(
+      () =>
+          _i719.AttendanceRepositoryImpl(gh<_i673.AttendanceLocalDataSource>()),
     );
     gh.factory<_i90.GetOfficeLocation>(
       () => _i90.GetOfficeLocation(gh<_i3.OfficeLocationRepository>()),
@@ -78,17 +94,19 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i285.GetTodayAttendance>(
       () => _i285.GetTodayAttendance(gh<_i477.AttendanceRepository>()),
     );
-    gh.factory<_i117.OfficeLocationLocalDataSource>(
-      () => _i117.OfficeLocationLocalDataSourceImpl(gh<_i982.AppDatabase>()),
-    );
     gh.factory<_i789.SetOfficeLocation>(
       () => _i789.SetOfficeLocation(
         gh<_i3.OfficeLocationRepository>(),
         gh<_i76.Clock>(),
       ),
     );
-    gh.factory<_i673.AttendanceLocalDataSource>(
-      () => _i673.AttendanceLocalDataSourceImpl(gh<_i982.AppDatabase>()),
+    gh.factory<_i532.MarkAttendance>(
+      () => _i532.MarkAttendance(
+        gh<_i3.OfficeLocationRepository>(),
+        gh<_i857.LocationRepository>(),
+        gh<_i477.AttendanceRepository>(),
+        gh<_i76.Clock>(),
+      ),
     );
     return this;
   }
