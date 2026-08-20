@@ -54,7 +54,10 @@ class MarkAttendanceCard extends StatelessWidget {
                     ? const SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
                       )
                     : Text(alreadyMarked ? 'Checked In' : 'Mark Attendance'),
               ),
@@ -65,11 +68,16 @@ class MarkAttendanceCard extends StatelessWidget {
                   ? 'DEBUG MODE — time window and radius checks are bypassed'
                   : 'AVAILABLE 09:00 AM - 10:30 AM',
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.grey),
+              style: Theme.of(context).textTheme.labelSmall
+                  ?.copyWith(color: Colors.grey),
             ),
             if (errorMessage != null) ...[
               const SizedBox(height: 8),
-              Text(errorMessage!, style: const TextStyle(color: Colors.red, fontSize: 12)),
+              Text(
+                errorMessage!,
+                style: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(color: Colors.red),
+              ),
             ],
           ],
         ),

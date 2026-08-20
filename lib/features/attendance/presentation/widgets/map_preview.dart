@@ -50,7 +50,8 @@ OffScreenArrow? computeOffScreenArrow({
   final halfW = boxSize.width / 2;
   final halfH = boxSize.height / 2;
 
-  final withinBounds = px.abs() <= halfW - boundsMargin && py.abs() <= halfH - boundsMargin;
+  final withinBounds =
+      px.abs() <= halfW - boundsMargin && py.abs() <= halfH - boundsMargin;
   if (withinBounds) return null;
 
   final insetHalfW = halfW - edgeMargin;
@@ -102,7 +103,9 @@ class _MapPreviewState extends State<MapPreview> {
   @override
   void didUpdateWidget(covariant MapPreview oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final officeChanged = widget.latitude != oldWidget.latitude || widget.longitude != oldWidget.longitude;
+    final officeChanged =
+        widget.latitude != oldWidget.latitude ||
+        widget.longitude != oldWidget.longitude;
     if (officeChanged && widget.latitude != null && widget.longitude != null) {
       _revealLabel();
     }
@@ -140,7 +143,8 @@ class _MapPreviewState extends State<MapPreview> {
     }
 
     final center = latlong.LatLng(latitude, longitude);
-    final userPoint = widget.userLatitude != null && widget.userLongitude != null
+    final userPoint =
+        widget.userLatitude != null && widget.userLongitude != null
         ? latlong.LatLng(widget.userLatitude!, widget.userLongitude!)
         : null;
 
@@ -153,7 +157,12 @@ class _MapPreviewState extends State<MapPreview> {
             final boxSize = Size(constraints.maxWidth, 160);
             final offScreenArrow = userPoint == null
                 ? null
-                : computeOffScreenArrow(center: center, target: userPoint, boxSize: boxSize, zoom: _zoom);
+                : computeOffScreenArrow(
+                    center: center,
+                    target: userPoint,
+                    boxSize: boxSize,
+                    zoom: _zoom,
+                  );
 
             return Stack(
               children: [
@@ -161,11 +170,14 @@ class _MapPreviewState extends State<MapPreview> {
                   options: MapOptions(
                     initialCenter: center,
                     initialZoom: _zoom,
-                    interactionOptions: const InteractionOptions(flags: InteractiveFlag.none),
+                    interactionOptions: const InteractionOptions(
+                      flags: InteractiveFlag.none,
+                    ),
                   ),
                   children: [
                     TileLayer(
-                      urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                      urlTemplate:
+                          'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                       userAgentPackageName: 'com.rokon.uddin.geo_attendance',
                     ),
                     MarkerLayer(
@@ -177,7 +189,11 @@ class _MapPreviewState extends State<MapPreview> {
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: _revealLabel,
-                            child: const Icon(Icons.location_pin, color: Colors.red, size: 32),
+                            child: const Icon(
+                              Icons.location_pin,
+                              color: Colors.red,
+                              size: 32,
+                            ),
                           ),
                         ),
                         if (userPoint != null)
@@ -189,8 +205,16 @@ class _MapPreviewState extends State<MapPreview> {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Colors.blue,
-                                border: Border.all(color: Colors.white, width: 2),
-                                boxShadow: const [BoxShadow(color: Colors.black38, blurRadius: 4)],
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 2,
+                                ),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Colors.black38,
+                                    blurRadius: 4,
+                                  ),
+                                ],
                               ),
                             ),
                           ),
@@ -204,7 +228,11 @@ class _MapPreviewState extends State<MapPreview> {
                     top: offScreenArrow.position.dy - 12,
                     child: Transform.rotate(
                       angle: offScreenArrow.angleRadians,
-                      child: const Icon(Icons.navigation, color: Colors.blue, size: 24),
+                      child: const Icon(
+                        Icons.navigation,
+                        color: Colors.blue,
+                        size: 24,
+                      ),
                     ),
                   ),
                 Align(
@@ -214,20 +242,31 @@ class _MapPreviewState extends State<MapPreview> {
                     duration: const Duration(milliseconds: 200),
                     child: IgnorePointer(
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.75),
+                          color: Theme.of(context).colorScheme.surface
+                              .withValues(alpha: 0.75),
                           borderRadius: BorderRadius.circular(20),
-                          boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4)],
+                          boxShadow: const [
+                            BoxShadow(color: Colors.black26, blurRadius: 4),
+                          ],
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.location_on, size: 14, color: Colors.blue),
+                            const Icon(
+                              Icons.location_on,
+                              size: 14,
+                              color: Colors.blue,
+                            ),
                             const SizedBox(width: 4),
                             Text(
                               'Lat: ${latitude.toStringAsFixed(4)}, Lon: ${longitude.toStringAsFixed(4)}',
-                              style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(fontFamily: 'monospace'),
                             ),
                           ],
                         ),
