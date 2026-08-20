@@ -1,6 +1,10 @@
+import 'package:flutter/foundation.dart';
+
 import '../constants/app_constants.dart';
 
 bool isWithinAttendanceWindow(DateTime now) {
+  if (AppConstants.debugBypassAttendanceRules && kDebugMode) return true;
+
   final start = DateTime(
     now.year,
     now.month,

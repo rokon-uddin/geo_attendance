@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../core/constants/app_constants.dart';
 
 class MarkAttendanceCard extends StatelessWidget {
   final bool canMark;
@@ -27,9 +30,13 @@ class MarkAttendanceCard extends StatelessWidget {
       child: Column(
         children: [
           Icon(
-            alreadyMarked ? Icons.check_circle : Icons.lock_outline,
+            alreadyMarked
+                ? Icons.check_circle
+                : canMark
+                ? Icons.lock_open
+                : Icons.lock_outline,
             size: 40,
-            color: alreadyMarked ? Colors.green : Colors.grey,
+            color: alreadyMarked || canMark ? Colors.green : Colors.grey,
           ),
           const SizedBox(height: 12),
           SizedBox(
@@ -47,7 +54,10 @@ class MarkAttendanceCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'AVAILABLE 09:00 AM - 10:30 AM',
+            AppConstants.debugBypassAttendanceRules && kDebugMode
+                ? 'DEBUG MODE — time window and radius checks are bypassed'
+                : 'AVAILABLE 09:00 AM - 10:30 AM',
+            textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.grey),
           ),
           if (errorMessage != null) ...[
