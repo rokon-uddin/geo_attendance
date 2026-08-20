@@ -20,7 +20,7 @@ import '../widgets/range_status_badge.dart';
 /// available vertical space — never so small it's unusable, never larger
 /// than its original design size.
 const double _minRingSize = 100;
-const double _maxRingSize = 180;
+const double _maxRingSize = 160;
 
 /// Vertical space reserved (below the ring) for the range status badge and
 /// the padding around it, when computing how large the ring can be.
