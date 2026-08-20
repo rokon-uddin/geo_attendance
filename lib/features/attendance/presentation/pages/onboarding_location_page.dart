@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/location_access.dart';
 import '../cubit/location_access_cubit.dart';
 import '../cubit/location_access_state.dart';
@@ -35,6 +36,7 @@ class OnboardingLocationPage extends StatelessWidget {
                   const SizedBox(height: 32),
                   SizedBox(
                     width: double.infinity,
+                    height: AppTheme.primaryButtonHeight,
                     child: FilledButton(
                       onPressed: state.isChecking ? null : () => _requestAccess(context),
                       child: state.isChecking

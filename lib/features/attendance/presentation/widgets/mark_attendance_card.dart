@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_constants.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class MarkAttendanceCard extends StatelessWidget {
   final bool canMark;
@@ -36,11 +37,12 @@ class MarkAttendanceCard extends StatelessWidget {
                 ? Icons.lock_open
                 : Icons.lock_outline,
             size: 40,
-            color: alreadyMarked || canMark ? Colors.green : Colors.grey,
+            color: alreadyMarked || canMark ? Colors.blue : Colors.grey,
           ),
           const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
+            height: AppTheme.primaryButtonHeight,
             child: FilledButton(
               onPressed: canMark && !isMarking ? onPressed : null,
               child: isMarking

@@ -5,29 +5,33 @@ import 'package:flutter/material.dart';
 class DistanceRing extends StatelessWidget {
   final double? distanceMeters;
   final bool inRange;
+  final double size;
 
-  const DistanceRing({super.key, required this.distanceMeters, required this.inRange});
+  const DistanceRing({super.key, required this.distanceMeters, required this.inRange, this.size = 220});
 
   @override
   Widget build(BuildContext context) {
-    final color = inRange ? Colors.green : Colors.red;
+    final color = inRange ? Colors.blue : Colors.red;
     final progress = distanceMeters == null ? 0.0 : (distanceMeters! / 200).clamp(0.0, 1.0);
 
     return SizedBox(
-      width: 220,
-      height: 220,
+      width: size,
+      height: size,
       child: CustomPaint(
         painter: _RingPainter(progress: progress, color: color),
         child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                distanceMeters == null ? '--' : '${distanceMeters!.toStringAsFixed(0)}m',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              Text(inRange ? 'HERE' : 'AWAY', style: Theme.of(context).textTheme.labelMedium),
-            ],
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  distanceMeters == null ? '--' : '${distanceMeters!.toStringAsFixed(0)}m',
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                Text(inRange ? 'HERE' : 'AWAY', style: Theme.of(context).textTheme.labelMedium),
+              ],
+            ),
           ),
         ),
       ),

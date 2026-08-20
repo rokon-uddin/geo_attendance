@@ -18,8 +18,8 @@ class RangeStatusBadge extends StatelessWidget {
       AttendanceBlockReason.positionUnavailable => ('NO SIGNAL', Colors.orange),
       AttendanceBlockReason.outsideWindow => ('OUTSIDE WINDOW', Colors.red),
       AttendanceBlockReason.outOfRange => ('OUT OF RANGE', Colors.red),
-      AttendanceBlockReason.alreadyMarked => ('CHECKED IN', Colors.green),
-      AttendanceBlockReason.none => ('IN RANGE', Colors.green),
+      AttendanceBlockReason.alreadyMarked => ('CHECKED IN', Colors.blue),
+      AttendanceBlockReason.none => ('IN RANGE', Colors.blue),
     };
     final message = switch (reason) {
       AttendanceBlockReason.officeLocationNotSet => 'Set the office location to start tracking your distance.',
@@ -32,26 +32,33 @@ class RangeStatusBadge extends StatelessWidget {
       AttendanceBlockReason.none => 'You are within range. You can mark attendance now.',
     };
 
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.circle, size: 8, color: color),
-              const SizedBox(width: 6),
-              Text(label, style: TextStyle(color: color, fontWeight: FontWeight.bold)),
-            ],
-          ),
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: SizedBox(
+        width: 280,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.circle, size: 8, color: color),
+                  const SizedBox(width: 6),
+                  Text(label, style: TextStyle(color: color, fontWeight: FontWeight.bold)),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+          ],
         ),
-        const SizedBox(height: 8),
-        Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
-      ],
+      ),
     );
   }
 }
