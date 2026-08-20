@@ -1426,6 +1426,13 @@ git commit -m "feat(attendance): add AttendanceBloc event and state types"
 
 **Layer:** Presentation
 
+**Addendum (from Task 13 code review):** `AttendanceState` gained a general `error` field
+(for ambient issues not tied to a specific user action — the initial `started()` load
+failing, or the position stream reporting `positionUnavailable`). Wire it up below:
+`_onStarted` sets it if either the office-location or today-record fetch fails;
+`_onPositionUnavailable` sets it to the event's message; `_onPositionUpdated` clears it
+back to `null` (a fresh fix means position is available again).
+
 **Files:**
 - Create: `lib/features/attendance/presentation/bloc/attendance_bloc.dart`
 
@@ -1486,10 +1493,14 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
     final officeResult = await _getOfficeLocation(const NoParams());
     final todayResult = await _getTodayAttendance(const NoParams());
 
+    final loadError = officeResult.fold((f) => f.message, (_) => null) ??
+        todayResult.fold((f) => f.message, (_) => null);
+
     emit(state.copyWith(
       isLoading: false,
       officeLocation: officeResult.fold((_) => null, (o) => o),
       todayRecord: todayResult.fold((_) => null, (r) => r),
+      error: loadError,
     ));
     _recomputeStatus(emit);
 
@@ -1503,12 +1514,12 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
   }
 
   void _onPositionUpdated(AttendanceEventPositionUpdated event, Emitter<AttendanceState> emit) {
-    emit(state.copyWith(currentFix: event.fix));
+    emit(state.copyWith(currentFix: event.fix, error: null));
     _recomputeStatus(emit);
   }
 
   void _onPositionUnavailable(AttendanceEventPositionUnavailable event, Emitter<AttendanceState> emit) {
-    emit(state.copyWith(currentFix: null));
+    emit(state.copyWith(currentFix: null, error: event.message));
     _recomputeStatus(emit);
   }
 

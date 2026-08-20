@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AttendanceState {
 
- bool get isLoading; OfficeLocation? get officeLocation; LocationFix? get currentFix; double? get distanceMeters; AttendanceRecord? get todayRecord; AttendanceBlockReason get blockReason; bool get isMarking; bool get isSavingOfficeLocation; String? get officeLocationError; String? get markAttendanceError;
+ bool get isLoading; OfficeLocation? get officeLocation; LocationFix? get currentFix; double? get distanceMeters; AttendanceRecord? get todayRecord; AttendanceBlockReason get blockReason; bool get isMarking; bool get isSavingOfficeLocation; String? get officeLocationError; String? get markAttendanceError; String? get error;
 /// Create a copy of AttendanceState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,16 +26,16 @@ $AttendanceStateCopyWith<AttendanceState> get copyWith => _$AttendanceStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AttendanceState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.officeLocation, officeLocation) || other.officeLocation == officeLocation)&&(identical(other.currentFix, currentFix) || other.currentFix == currentFix)&&(identical(other.distanceMeters, distanceMeters) || other.distanceMeters == distanceMeters)&&(identical(other.todayRecord, todayRecord) || other.todayRecord == todayRecord)&&(identical(other.blockReason, blockReason) || other.blockReason == blockReason)&&(identical(other.isMarking, isMarking) || other.isMarking == isMarking)&&(identical(other.isSavingOfficeLocation, isSavingOfficeLocation) || other.isSavingOfficeLocation == isSavingOfficeLocation)&&(identical(other.officeLocationError, officeLocationError) || other.officeLocationError == officeLocationError)&&(identical(other.markAttendanceError, markAttendanceError) || other.markAttendanceError == markAttendanceError));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AttendanceState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.officeLocation, officeLocation) || other.officeLocation == officeLocation)&&(identical(other.currentFix, currentFix) || other.currentFix == currentFix)&&(identical(other.distanceMeters, distanceMeters) || other.distanceMeters == distanceMeters)&&(identical(other.todayRecord, todayRecord) || other.todayRecord == todayRecord)&&(identical(other.blockReason, blockReason) || other.blockReason == blockReason)&&(identical(other.isMarking, isMarking) || other.isMarking == isMarking)&&(identical(other.isSavingOfficeLocation, isSavingOfficeLocation) || other.isSavingOfficeLocation == isSavingOfficeLocation)&&(identical(other.officeLocationError, officeLocationError) || other.officeLocationError == officeLocationError)&&(identical(other.markAttendanceError, markAttendanceError) || other.markAttendanceError == markAttendanceError)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading,officeLocation,currentFix,distanceMeters,todayRecord,blockReason,isMarking,isSavingOfficeLocation,officeLocationError,markAttendanceError);
+int get hashCode => Object.hash(runtimeType,isLoading,officeLocation,currentFix,distanceMeters,todayRecord,blockReason,isMarking,isSavingOfficeLocation,officeLocationError,markAttendanceError,error);
 
 @override
 String toString() {
-  return 'AttendanceState(isLoading: $isLoading, officeLocation: $officeLocation, currentFix: $currentFix, distanceMeters: $distanceMeters, todayRecord: $todayRecord, blockReason: $blockReason, isMarking: $isMarking, isSavingOfficeLocation: $isSavingOfficeLocation, officeLocationError: $officeLocationError, markAttendanceError: $markAttendanceError)';
+  return 'AttendanceState(isLoading: $isLoading, officeLocation: $officeLocation, currentFix: $currentFix, distanceMeters: $distanceMeters, todayRecord: $todayRecord, blockReason: $blockReason, isMarking: $isMarking, isSavingOfficeLocation: $isSavingOfficeLocation, officeLocationError: $officeLocationError, markAttendanceError: $markAttendanceError, error: $error)';
 }
 
 
@@ -46,7 +46,7 @@ abstract mixin class $AttendanceStateCopyWith<$Res>  {
   factory $AttendanceStateCopyWith(AttendanceState value, $Res Function(AttendanceState) _then) = _$AttendanceStateCopyWithImpl;
 @useResult
 $Res call({
- bool isLoading, OfficeLocation? officeLocation, LocationFix? currentFix, double? distanceMeters, AttendanceRecord? todayRecord, AttendanceBlockReason blockReason, bool isMarking, bool isSavingOfficeLocation, String? officeLocationError, String? markAttendanceError
+ bool isLoading, OfficeLocation? officeLocation, LocationFix? currentFix, double? distanceMeters, AttendanceRecord? todayRecord, AttendanceBlockReason blockReason, bool isMarking, bool isSavingOfficeLocation, String? officeLocationError, String? markAttendanceError, String? error
 });
 
 
@@ -63,7 +63,7 @@ class _$AttendanceStateCopyWithImpl<$Res>
 
 /// Create a copy of AttendanceState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? officeLocation = freezed,Object? currentFix = freezed,Object? distanceMeters = freezed,Object? todayRecord = freezed,Object? blockReason = null,Object? isMarking = null,Object? isSavingOfficeLocation = null,Object? officeLocationError = freezed,Object? markAttendanceError = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? officeLocation = freezed,Object? currentFix = freezed,Object? distanceMeters = freezed,Object? todayRecord = freezed,Object? blockReason = null,Object? isMarking = null,Object? isSavingOfficeLocation = null,Object? officeLocationError = freezed,Object? markAttendanceError = freezed,Object? error = freezed,}) {
   return _then(AttendanceState(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,officeLocation: freezed == officeLocation ? _self.officeLocation : officeLocation // ignore: cast_nullable_to_non_nullable
@@ -75,6 +75,7 @@ as AttendanceBlockReason,isMarking: null == isMarking ? _self.isMarking : isMark
 as bool,isSavingOfficeLocation: null == isSavingOfficeLocation ? _self.isSavingOfficeLocation : isSavingOfficeLocation // ignore: cast_nullable_to_non_nullable
 as bool,officeLocationError: freezed == officeLocationError ? _self.officeLocationError : officeLocationError // ignore: cast_nullable_to_non_nullable
 as String?,markAttendanceError: freezed == markAttendanceError ? _self.markAttendanceError : markAttendanceError // ignore: cast_nullable_to_non_nullable
+as String?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -193,10 +194,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  OfficeLocation? officeLocation,  LocationFix? currentFix,  double? distanceMeters,  AttendanceRecord? todayRecord,  AttendanceBlockReason blockReason,  bool isMarking,  bool isSavingOfficeLocation,  String? officeLocationError,  String? markAttendanceError)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  OfficeLocation? officeLocation,  LocationFix? currentFix,  double? distanceMeters,  AttendanceRecord? todayRecord,  AttendanceBlockReason blockReason,  bool isMarking,  bool isSavingOfficeLocation,  String? officeLocationError,  String? markAttendanceError,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AttendanceState() when $default != null:
-return $default(_that.isLoading,_that.officeLocation,_that.currentFix,_that.distanceMeters,_that.todayRecord,_that.blockReason,_that.isMarking,_that.isSavingOfficeLocation,_that.officeLocationError,_that.markAttendanceError);case _:
+return $default(_that.isLoading,_that.officeLocation,_that.currentFix,_that.distanceMeters,_that.todayRecord,_that.blockReason,_that.isMarking,_that.isSavingOfficeLocation,_that.officeLocationError,_that.markAttendanceError,_that.error);case _:
   return orElse();
 
 }
@@ -214,10 +215,10 @@ return $default(_that.isLoading,_that.officeLocation,_that.currentFix,_that.dist
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  OfficeLocation? officeLocation,  LocationFix? currentFix,  double? distanceMeters,  AttendanceRecord? todayRecord,  AttendanceBlockReason blockReason,  bool isMarking,  bool isSavingOfficeLocation,  String? officeLocationError,  String? markAttendanceError)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  OfficeLocation? officeLocation,  LocationFix? currentFix,  double? distanceMeters,  AttendanceRecord? todayRecord,  AttendanceBlockReason blockReason,  bool isMarking,  bool isSavingOfficeLocation,  String? officeLocationError,  String? markAttendanceError,  String? error)  $default,) {final _that = this;
 switch (_that) {
 case _AttendanceState():
-return $default(_that.isLoading,_that.officeLocation,_that.currentFix,_that.distanceMeters,_that.todayRecord,_that.blockReason,_that.isMarking,_that.isSavingOfficeLocation,_that.officeLocationError,_that.markAttendanceError);}
+return $default(_that.isLoading,_that.officeLocation,_that.currentFix,_that.distanceMeters,_that.todayRecord,_that.blockReason,_that.isMarking,_that.isSavingOfficeLocation,_that.officeLocationError,_that.markAttendanceError,_that.error);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -231,10 +232,10 @@ return $default(_that.isLoading,_that.officeLocation,_that.currentFix,_that.dist
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  OfficeLocation? officeLocation,  LocationFix? currentFix,  double? distanceMeters,  AttendanceRecord? todayRecord,  AttendanceBlockReason blockReason,  bool isMarking,  bool isSavingOfficeLocation,  String? officeLocationError,  String? markAttendanceError)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  OfficeLocation? officeLocation,  LocationFix? currentFix,  double? distanceMeters,  AttendanceRecord? todayRecord,  AttendanceBlockReason blockReason,  bool isMarking,  bool isSavingOfficeLocation,  String? officeLocationError,  String? markAttendanceError,  String? error)?  $default,) {final _that = this;
 switch (_that) {
 case _AttendanceState() when $default != null:
-return $default(_that.isLoading,_that.officeLocation,_that.currentFix,_that.distanceMeters,_that.todayRecord,_that.blockReason,_that.isMarking,_that.isSavingOfficeLocation,_that.officeLocationError,_that.markAttendanceError);case _:
+return $default(_that.isLoading,_that.officeLocation,_that.currentFix,_that.distanceMeters,_that.todayRecord,_that.blockReason,_that.isMarking,_that.isSavingOfficeLocation,_that.officeLocationError,_that.markAttendanceError,_that.error);case _:
   return null;
 
 }
@@ -246,7 +247,7 @@ return $default(_that.isLoading,_that.officeLocation,_that.currentFix,_that.dist
 
 
 class _AttendanceState extends AttendanceState {
-  const _AttendanceState({this.isLoading = true, this.officeLocation, this.currentFix, this.distanceMeters, this.todayRecord, this.blockReason = AttendanceBlockReason.officeLocationNotSet, this.isMarking = false, this.isSavingOfficeLocation = false, this.officeLocationError, this.markAttendanceError}): super._();
+  const _AttendanceState({this.isLoading = true, this.officeLocation, this.currentFix, this.distanceMeters, this.todayRecord, this.blockReason = AttendanceBlockReason.officeLocationNotSet, this.isMarking = false, this.isSavingOfficeLocation = false, this.officeLocationError, this.markAttendanceError, this.error}): super._();
   
 
 @override@JsonKey() final  bool isLoading;
@@ -259,6 +260,7 @@ class _AttendanceState extends AttendanceState {
 @override@JsonKey() final  bool isSavingOfficeLocation;
 @override final  String? officeLocationError;
 @override final  String? markAttendanceError;
+@override final  String? error;
 
 /// Create a copy of AttendanceState
 /// with the given fields replaced by the non-null parameter values.
@@ -270,16 +272,16 @@ _$AttendanceStateCopyWith<_AttendanceState> get copyWith => __$AttendanceStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AttendanceState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.officeLocation, officeLocation) || other.officeLocation == officeLocation)&&(identical(other.currentFix, currentFix) || other.currentFix == currentFix)&&(identical(other.distanceMeters, distanceMeters) || other.distanceMeters == distanceMeters)&&(identical(other.todayRecord, todayRecord) || other.todayRecord == todayRecord)&&(identical(other.blockReason, blockReason) || other.blockReason == blockReason)&&(identical(other.isMarking, isMarking) || other.isMarking == isMarking)&&(identical(other.isSavingOfficeLocation, isSavingOfficeLocation) || other.isSavingOfficeLocation == isSavingOfficeLocation)&&(identical(other.officeLocationError, officeLocationError) || other.officeLocationError == officeLocationError)&&(identical(other.markAttendanceError, markAttendanceError) || other.markAttendanceError == markAttendanceError));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AttendanceState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.officeLocation, officeLocation) || other.officeLocation == officeLocation)&&(identical(other.currentFix, currentFix) || other.currentFix == currentFix)&&(identical(other.distanceMeters, distanceMeters) || other.distanceMeters == distanceMeters)&&(identical(other.todayRecord, todayRecord) || other.todayRecord == todayRecord)&&(identical(other.blockReason, blockReason) || other.blockReason == blockReason)&&(identical(other.isMarking, isMarking) || other.isMarking == isMarking)&&(identical(other.isSavingOfficeLocation, isSavingOfficeLocation) || other.isSavingOfficeLocation == isSavingOfficeLocation)&&(identical(other.officeLocationError, officeLocationError) || other.officeLocationError == officeLocationError)&&(identical(other.markAttendanceError, markAttendanceError) || other.markAttendanceError == markAttendanceError)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading,officeLocation,currentFix,distanceMeters,todayRecord,blockReason,isMarking,isSavingOfficeLocation,officeLocationError,markAttendanceError);
+int get hashCode => Object.hash(runtimeType,isLoading,officeLocation,currentFix,distanceMeters,todayRecord,blockReason,isMarking,isSavingOfficeLocation,officeLocationError,markAttendanceError,error);
 
 @override
 String toString() {
-  return 'AttendanceState(isLoading: $isLoading, officeLocation: $officeLocation, currentFix: $currentFix, distanceMeters: $distanceMeters, todayRecord: $todayRecord, blockReason: $blockReason, isMarking: $isMarking, isSavingOfficeLocation: $isSavingOfficeLocation, officeLocationError: $officeLocationError, markAttendanceError: $markAttendanceError)';
+  return 'AttendanceState(isLoading: $isLoading, officeLocation: $officeLocation, currentFix: $currentFix, distanceMeters: $distanceMeters, todayRecord: $todayRecord, blockReason: $blockReason, isMarking: $isMarking, isSavingOfficeLocation: $isSavingOfficeLocation, officeLocationError: $officeLocationError, markAttendanceError: $markAttendanceError, error: $error)';
 }
 
 
@@ -290,7 +292,7 @@ abstract mixin class _$AttendanceStateCopyWith<$Res> implements $AttendanceState
   factory _$AttendanceStateCopyWith(_AttendanceState value, $Res Function(_AttendanceState) _then) = __$AttendanceStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isLoading, OfficeLocation? officeLocation, LocationFix? currentFix, double? distanceMeters, AttendanceRecord? todayRecord, AttendanceBlockReason blockReason, bool isMarking, bool isSavingOfficeLocation, String? officeLocationError, String? markAttendanceError
+ bool isLoading, OfficeLocation? officeLocation, LocationFix? currentFix, double? distanceMeters, AttendanceRecord? todayRecord, AttendanceBlockReason blockReason, bool isMarking, bool isSavingOfficeLocation, String? officeLocationError, String? markAttendanceError, String? error
 });
 
 
@@ -307,7 +309,7 @@ class __$AttendanceStateCopyWithImpl<$Res>
 
 /// Create a copy of AttendanceState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? officeLocation = freezed,Object? currentFix = freezed,Object? distanceMeters = freezed,Object? todayRecord = freezed,Object? blockReason = null,Object? isMarking = null,Object? isSavingOfficeLocation = null,Object? officeLocationError = freezed,Object? markAttendanceError = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? officeLocation = freezed,Object? currentFix = freezed,Object? distanceMeters = freezed,Object? todayRecord = freezed,Object? blockReason = null,Object? isMarking = null,Object? isSavingOfficeLocation = null,Object? officeLocationError = freezed,Object? markAttendanceError = freezed,Object? error = freezed,}) {
   return _then(_AttendanceState(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,officeLocation: freezed == officeLocation ? _self.officeLocation : officeLocation // ignore: cast_nullable_to_non_nullable
@@ -319,6 +321,7 @@ as AttendanceBlockReason,isMarking: null == isMarking ? _self.isMarking : isMark
 as bool,isSavingOfficeLocation: null == isSavingOfficeLocation ? _self.isSavingOfficeLocation : isSavingOfficeLocation // ignore: cast_nullable_to_non_nullable
 as bool,officeLocationError: freezed == officeLocationError ? _self.officeLocationError : officeLocationError // ignore: cast_nullable_to_non_nullable
 as String?,markAttendanceError: freezed == markAttendanceError ? _self.markAttendanceError : markAttendanceError // ignore: cast_nullable_to_non_nullable
+as String?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
