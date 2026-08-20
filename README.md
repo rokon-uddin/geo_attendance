@@ -55,7 +55,7 @@ flutter run
 The simulator needs no signing setup. To run on a **physical iPhone**, open
 `ios/Runner.xcworkspace` in Xcode once and, under *Runner → Signing & Capabilities*, switch
 the Team to your own Apple ID/Developer account — the committed team ID belongs to this
-project's original setup and won't match yours.
+project's original author's account and won't match yours.
 
 ## Location permissions
 
