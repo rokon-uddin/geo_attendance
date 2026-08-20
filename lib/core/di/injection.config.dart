@@ -12,8 +12,12 @@
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
+import '../../features/attendance/data/datasources/attendance_local_datasource.dart'
+    as _i673;
 import '../../features/attendance/data/datasources/geolocator_location_datasource.dart'
     as _i41;
+import '../../features/attendance/data/datasources/office_location_local_datasource.dart'
+    as _i117;
 import '../../features/attendance/domain/repositories/attendance_repository.dart'
     as _i477;
 import '../../features/attendance/domain/repositories/location_repository.dart'
@@ -74,11 +78,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i285.GetTodayAttendance>(
       () => _i285.GetTodayAttendance(gh<_i477.AttendanceRepository>()),
     );
+    gh.factory<_i117.OfficeLocationLocalDataSource>(
+      () => _i117.OfficeLocationLocalDataSourceImpl(gh<_i982.AppDatabase>()),
+    );
     gh.factory<_i789.SetOfficeLocation>(
       () => _i789.SetOfficeLocation(
         gh<_i3.OfficeLocationRepository>(),
         gh<_i76.Clock>(),
       ),
+    );
+    gh.factory<_i673.AttendanceLocalDataSource>(
+      () => _i673.AttendanceLocalDataSourceImpl(gh<_i982.AppDatabase>()),
     );
     return this;
   }
