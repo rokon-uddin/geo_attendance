@@ -298,9 +298,12 @@ services.
 These are deliberate scope decisions, documented in `docs/plans/2026-08-20-attendance-design.md`,
 not oversights:
 
-- The office-edit password is a hardcoded app constant (`AppConstants.officeEditPassword`),
-  validated locally — there's no real authentication system, by design, for this
-  assessment's scope.
+- **Editing the office location was not part of the original requirements** — it was added
+  beyond scope so the office location isn't permanently locked in after the first set,
+  which makes the app practically usable and testable. Since real authentication is out of
+  scope for this assessment, editing is gated behind a hardcoded demo password instead:
+  `admin123` (`AppConstants.officeEditPassword`), validated locally with no backing auth
+  system.
 - There's no attendance history screen; `AttendanceRecord` is persisted only to power the
   "already marked today" guard.
 - The attendance radius (50m) and time window (09:00–10:30) are fixed constants, not
