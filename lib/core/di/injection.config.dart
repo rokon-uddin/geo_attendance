@@ -12,6 +12,8 @@
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
+import '../../features/attendance/data/datasources/geolocator_location_datasource.dart'
+    as _i41;
 import '../../features/attendance/domain/repositories/attendance_repository.dart'
     as _i477;
 import '../../features/attendance/domain/repositories/location_repository.dart'
@@ -49,6 +51,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i982.AppDatabase>(() => registerModule.appDatabase);
     gh.lazySingleton<_i76.Clock>(() => _i76.Clock());
+    gh.factory<_i41.LocationDataSource>(
+      () => _i41.GeolocatorLocationDataSource(),
+    );
     gh.factory<_i532.MarkAttendance>(
       () => _i532.MarkAttendance(
         gh<_i3.OfficeLocationRepository>(),

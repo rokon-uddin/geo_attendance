@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../../domain/entities/attendance_record.dart';
 
 part 'attendance_record_model.freezed.dart';
@@ -15,13 +16,14 @@ sealed class AttendanceRecordModel with _$AttendanceRecordModel {
     required double distanceMeters,
   }) = _AttendanceRecordModel;
 
-  factory AttendanceRecordModel.fromEntity(AttendanceRecord entity) => AttendanceRecordModel(
-    id: entity.id,
-    checkedInAt: entity.checkedInAt,
-    latitude: entity.latitude,
-    longitude: entity.longitude,
-    distanceMeters: entity.distanceMeters,
-  );
+  factory AttendanceRecordModel.fromEntity(AttendanceRecord entity) =>
+      AttendanceRecordModel(
+        id: entity.id,
+        checkedInAt: entity.checkedInAt,
+        latitude: entity.latitude,
+        longitude: entity.longitude,
+        distanceMeters: entity.distanceMeters,
+      );
 
   AttendanceRecord toEntity() => AttendanceRecord(
     id: id,
