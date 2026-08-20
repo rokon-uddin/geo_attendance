@@ -109,12 +109,18 @@ class _MapPreviewState extends State<MapPreview> {
         widget.longitude != oldWidget.longitude;
     if (officeChanged && widget.latitude != null && widget.longitude != null) {
       _revealLabel();
-      // MapOptions.initialCenter is only honored on the map's first mount —
-      // flutter_map ignores it on every subsequent rebuild by design, so
-      // editing the office location to a point outside the old viewport
-      // would move the marker's data but leave the camera looking at the
-      // old spot. Re-centering explicitly here is the fix.
-      _mapController.move(latlong.LatLng(widget.latitude!, widget.longitude!), _zoom);
+      // Only move the camera if FlutterMap was already mounted as of the
+      // previous build (i.e. this is an edit of an existing office
+      // location). When latitude/longitude transitions from null to
+      // non-null — setting the office location for the first time — the
+      // build() below swaps from a placeholder Container to FlutterMap in
+      // this same build pass, and didUpdateWidget fires before that
+      // build() runs. Calling MapController.move() on a FlutterMap that
+      // hasn't rendered even once throws; MapOptions.initialCenter already
+      // handles that first-render case correctly on its own.
+      if (oldWidget.latitude != null && oldWidget.longitude != null) {
+        _mapController.move(latlong.LatLng(widget.latitude!, widget.longitude!), _zoom);
+      }
     }
   }
 
