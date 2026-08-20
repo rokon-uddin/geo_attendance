@@ -2511,6 +2511,19 @@ git commit -m "chore(attendance): add location permission declarations for Andro
 
 **Layer:** Test (Priority 1)
 
+**Addendum (from Task 11 code review):** `CacheException` (`core/errors/exceptions.dart`)
+is never actually thrown anywhere — Task 10's datasources let raw Drift/SQLite exceptions
+propagate unwrapped, so the `on CacheException catch` clauses in
+`OfficeLocationRepositoryImpl`/`AttendanceRepositoryImpl` are currently dead code, and a
+real cache failure (disk full, I/O error) would propagate uncaught past the `Either`
+boundary instead of surfacing as `Failure.cache`. Before or while writing this task's
+tests, close the gap: have `OfficeLocationLocalDataSourceImpl`/`AttendanceLocalDataSourceImpl`
+(Task 10, already committed) catch Drift/SQLite exceptions and rethrow as `CacheException`,
+then add a test case that forces a storage failure (e.g. closing the in-memory DB before
+calling a method, or a similar induced-failure technique) and asserts the repository
+returns `Left(CacheFailure)` rather than throwing. Without this, the `Failure.cache` path
+stays unreachable and untested.
+
 **Files:**
 - Create: `test/features/attendance/data/repositories/office_location_repository_impl_test.dart`
 - Create: `test/features/attendance/data/repositories/attendance_repository_impl_test.dart`

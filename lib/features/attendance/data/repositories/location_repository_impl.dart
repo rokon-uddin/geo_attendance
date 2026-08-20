@@ -17,7 +17,7 @@ class LocationRepositoryImpl implements LocationRepository {
   Future<Either<Failure, LocationAccess>> checkAccess() async {
     try {
       return Right(await _dataSource.checkAccess());
-    } catch (e) {
+    } on Exception catch (e) {
       return Left(Failure.location(message: e.toString()));
     }
   }
@@ -26,7 +26,7 @@ class LocationRepositoryImpl implements LocationRepository {
   Future<Either<Failure, LocationAccess>> requestAccess() async {
     try {
       return Right(await _dataSource.requestAccess());
-    } catch (e) {
+    } on Exception catch (e) {
       return Left(Failure.location(message: e.toString()));
     }
   }
@@ -36,8 +36,17 @@ class LocationRepositoryImpl implements LocationRepository {
     return _dataSource.watchPosition().transform(
       StreamTransformer<LocationFix, Either<Failure, LocationFix>>.fromHandlers(
         handleData: (fix, sink) => sink.add(Right(fix)),
-        handleError: (error, stackTrace, sink) =>
-            sink.add(Left(Failure.location(message: error.toString()))),
+        handleError: (error, stackTrace, sink) {
+          // Only route Exceptions (e.g. LocationServiceDisabledException mid-stream)
+          // through the Either boundary — a genuine Error (bug) should still
+          // propagate as a stream error rather than being silently reported as
+          // a location failure.
+          if (error is Exception) {
+            sink.add(Left(Failure.location(message: error.toString())));
+          } else {
+            sink.addError(error, stackTrace);
+          }
+        },
       ),
     );
   }
