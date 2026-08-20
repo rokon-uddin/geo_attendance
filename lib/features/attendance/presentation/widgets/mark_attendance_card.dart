@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+
+class MarkAttendanceCard extends StatelessWidget {
+  final bool canMark;
+  final bool isMarking;
+  final bool alreadyMarked;
+  final String? errorMessage;
+  final VoidCallback onPressed;
+
+  const MarkAttendanceCard({
+    super.key,
+    required this.canMark,
+    required this.isMarking,
+    required this.alreadyMarked,
+    required this.errorMessage,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey.shade400, width: 1.5),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            alreadyMarked ? Icons.check_circle : Icons.lock_outline,
+            size: 40,
+            color: alreadyMarked ? Colors.green : Colors.grey,
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: canMark && !isMarking ? onPressed : null,
+              child: isMarking
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                    )
+                  : Text(alreadyMarked ? 'Checked In' : 'Mark Attendance'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'AVAILABLE 09:00 AM - 10:30 AM',
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.grey),
+          ),
+          if (errorMessage != null) ...[
+            const SizedBox(height: 8),
+            Text(errorMessage!, style: const TextStyle(color: Colors.red, fontSize: 12)),
+          ],
+        ],
+      ),
+    );
+  }
+}
