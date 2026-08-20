@@ -24,6 +24,8 @@ import '../../features/attendance/domain/usecases/get_office_location.dart'
     as _i90;
 import '../../features/attendance/domain/usecases/get_today_attendance.dart'
     as _i285;
+import '../../features/attendance/domain/usecases/mark_attendance.dart'
+    as _i532;
 import '../../features/attendance/domain/usecases/request_location_access.dart'
     as _i838;
 import '../../features/attendance/domain/usecases/set_office_location.dart'
@@ -47,6 +49,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i982.AppDatabase>(() => registerModule.appDatabase);
     gh.lazySingleton<_i76.Clock>(() => _i76.Clock());
+    gh.factory<_i532.MarkAttendance>(
+      () => _i532.MarkAttendance(
+        gh<_i3.OfficeLocationRepository>(),
+        gh<_i857.LocationRepository>(),
+        gh<_i477.AttendanceRepository>(),
+        gh<_i76.Clock>(),
+      ),
+    );
     gh.factory<_i90.GetOfficeLocation>(
       () => _i90.GetOfficeLocation(gh<_i3.OfficeLocationRepository>()),
     );
