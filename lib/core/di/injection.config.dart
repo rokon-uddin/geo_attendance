@@ -44,6 +44,8 @@ import '../../features/attendance/domain/usecases/set_office_location.dart'
     as _i789;
 import '../../features/attendance/domain/usecases/verify_office_password.dart'
     as _i1027;
+import '../../features/attendance/presentation/bloc/attendance_bloc.dart'
+    as _i700;
 import '../../features/attendance/presentation/cubit/location_access_cubit.dart'
     as _i649;
 import '../database/app_database.dart' as _i982;
@@ -114,6 +116,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i3.OfficeLocationRepository>(),
         gh<_i857.LocationRepository>(),
         gh<_i477.AttendanceRepository>(),
+        gh<_i76.Clock>(),
+      ),
+    );
+    gh.factory<_i700.AttendanceBloc>(
+      () => _i700.AttendanceBloc(
+        gh<_i857.LocationRepository>(),
+        gh<_i90.GetOfficeLocation>(),
+        gh<_i789.SetOfficeLocation>(),
+        gh<_i1027.VerifyOfficePassword>(),
+        gh<_i285.GetTodayAttendance>(),
+        gh<_i532.MarkAttendance>(),
         gh<_i76.Clock>(),
       ),
     );
