@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/di/injection.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../bloc/attendance_block_reason.dart';
 import '../bloc/attendance_bloc.dart';
@@ -97,6 +98,7 @@ class _AttendanceView extends StatelessWidget {
                     Text('Attendance', style: Theme.of(context).textTheme.headlineSmall),
                     const SizedBox(height: 12),
                     Card(
+                      margin: EdgeInsets.zero,
                       child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Column(
@@ -135,6 +137,10 @@ class _AttendanceView extends StatelessWidget {
                                 onPressed: state.isSavingOfficeLocation
                                     ? null
                                     : () => _handleOfficeLocationTap(context, bloc, state),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: AppColors.primaryDark,
+                                  side: const BorderSide(color: AppColors.primaryDark),
+                                ),
                                 icon: Icon(state.officeLocation == null ? Icons.add : Icons.edit),
                                 label: Text(
                                   state.officeLocation == null ? 'Set Office Location' : 'Edit Office Location',
