@@ -5,8 +5,16 @@ import 'package:latlong2/latlong.dart' as latlong;
 class MapPreview extends StatelessWidget {
   final double? latitude;
   final double? longitude;
+  final double? userLatitude;
+  final double? userLongitude;
 
-  const MapPreview({super.key, this.latitude, this.longitude});
+  const MapPreview({
+    super.key,
+    this.latitude,
+    this.longitude,
+    this.userLatitude,
+    this.userLongitude,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +31,10 @@ class MapPreview extends StatelessWidget {
     }
 
     final center = latlong.LatLng(latitude!, longitude!);
+    final userPoint = userLatitude != null && userLongitude != null
+        ? latlong.LatLng(userLatitude!, userLongitude!)
+        : null;
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
       child: SizedBox(
@@ -48,6 +60,20 @@ class MapPreview extends StatelessWidget {
                       height: 32,
                       child: const Icon(Icons.location_pin, color: Colors.red, size: 32),
                     ),
+                    if (userPoint != null)
+                      Marker(
+                        point: userPoint,
+                        width: 20,
+                        height: 20,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.blue,
+                            border: Border.all(color: Colors.white, width: 2),
+                            boxShadow: const [BoxShadow(color: Colors.black38, blurRadius: 4)],
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ],

@@ -69,6 +69,8 @@ class _AttendanceView extends StatelessWidget {
                       MapPreview(
                         latitude: state.officeLocation?.latitude,
                         longitude: state.officeLocation?.longitude,
+                        userLatitude: state.currentFix?.latitude,
+                        userLongitude: state.currentFix?.longitude,
                       ),
                       const SizedBox(height: 12),
                       const Text(
