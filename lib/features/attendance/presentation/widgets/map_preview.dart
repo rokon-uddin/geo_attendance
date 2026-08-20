@@ -185,8 +185,15 @@ class _MapPreviewState extends State<MapPreview> {
                   options: MapOptions(
                     initialCenter: center,
                     initialZoom: _zoom,
+                    // keyboardOptions disables arrow-key panning, which is
+                    // a separate flutter_map mechanism from `flags` below
+                    // (enabled by default regardless of InteractiveFlag) —
+                    // invisible on a touch-only real device, but arrow keys
+                    // forwarded from a Mac's keyboard to the iOS Simulator
+                    // would still pan this "static" map without it.
                     interactionOptions: const InteractionOptions(
                       flags: InteractiveFlag.none,
+                      keyboardOptions: KeyboardOptions.disabled(),
                     ),
                   ),
                   children: [
