@@ -931,6 +931,18 @@ git commit -m "feat(attendance): add GeolocatorLocationDataSource with testable 
 
 **Layer:** Data
 
+**Addendum (from Task 6 code review):** `MarkAttendance` (domain layer) checks
+"not already marked today" and then writes the record as two separate steps — a caller
+that invokes it twice concurrently (e.g. a UI double-tap racing ahead of the bloc's
+`isMarking` guard) could pass the check twice before either write lands, producing two
+`AttendanceRecord` rows for one day. The bloc layer (Task 14) mitigates this in the common
+case since flutter_bloc processes events sequentially by default, but that's incidental,
+not a guarantee this layer provides. When implementing `markAttendance()` below, wrap the
+"check for an existing today record, then insert" sequence in a single Drift
+`_db.transaction(() async { ... })` block so the check-and-write is atomic at the data
+layer — the one place that can actually close this race regardless of what any future
+caller does.
+
 **Files:**
 - Create: `lib/features/attendance/data/datasources/office_location_local_datasource.dart`
 - Create: `lib/features/attendance/data/datasources/attendance_local_datasource.dart`

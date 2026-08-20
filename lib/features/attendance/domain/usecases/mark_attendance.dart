@@ -83,6 +83,13 @@ class MarkAttendance implements UseCase<AttendanceRecord, NoParams> {
       return await _attendanceRepository.markAttendance(record);
     } on _MarkAttendanceRejected catch (e) {
       return Left(e.failure);
+    } catch (e) {
+      // Belt-and-suspenders: callers rely on this never throwing (the
+      // UseCase<R, Params> contract is Future<Either<Failure, R>>, not
+      // Future<R>). Nothing upstream is expected to throw today, but a
+      // future repository/datasource bug shouldn't be able to leave the
+      // caller's "isMarking" state stuck forever.
+      return Left(Failure.server(message: 'Unexpected error while marking attendance: $e'));
     }
   }
 
