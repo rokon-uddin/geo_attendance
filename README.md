@@ -116,179 +116,98 @@ lib/
 
 ## Generative AI Usage
 
-This project was built with [Claude Code](https://claude.com/claude-code) (Anthropic's
-agentic CLI, using Claude models) as an active collaborator throughout development — from
-initial scaffolding through iterative feature work, bug fixes, and this documentation. The
-sections below describe how, honestly and specifically to what this repository's history
-actually shows.
-
-### AI-assisted project creation
-
-The project's Clean Architecture folder structure (`domain`/`data`/`presentation` per
-feature, `core/` for cross-cutting concerns), dependency injection setup (`get_it` +
-`injectable`), and initial BLoC/Cubit scaffolding were established with AI assistance from
-the very first commit and carried consistently through every feature added afterward.
-Boilerplate — repository interface/implementation pairs, freezed entity and state classes,
-usecase classes following the `UseCase<Type, Params>` contract — was generated following
-that established pattern rather than written ad hoc per feature.
-
-### Requirements documentation
-
-Before implementation began, the requirements were worked into a design document
-(`docs/plans/2026-08-20-attendance-design.md`) covering user stories and explicit scope
-cuts, followed by a task-by-task implementation plan
-(`docs/plans/2026-08-20-attendance-plan.md`) breaking the work into small, independently
-verifiable tasks ordered by architectural layer (domain → data → presentation → tests →
-integration), each with its own verification step. Both documents are committed to this
-repository. The plan wasn't followed blindly — it contains several addenda documenting
-issues found during review of earlier tasks and how later tasks were adjusted to fix them
-(for example, closing a TOCTOU race in the attendance-marking transaction, and wrapping a
-dead-code exception-handling path with an actual test).
-
-### Development and implementation
-
-AI assistance covered, and was reviewed/tested by the developer at each step:
-
-- **Code generation** — freezed entities/state classes, `injectable` DI registration,
-  Drift table/database boilerplate.
-- **Debugging** — root-cause investigation for concrete bugs, including: a premature
-  permission dialog caused by conflating a silent background permission check with an
-  explicit user-initiated request; a `flutter_map` `MapController` crash caused by calling
-  `.move()` before the map's first render on a specific state transition (found via manual
-  on-device/simulator testing, then fixed and covered with a regression test); and
-  `flutter_map`'s keyboard-panning being a separate mechanism from its gesture-interaction
-  flags, invisible on a touch-only device but reproducible in the iOS Simulator.
-- **UI implementation** — the adaptive non-scrollable attendance layout, distance
-  formatting/unit switching, and iterative visual polish (button shapes/heights, color
-  theme, dashed borders) driven by direct feedback against running builds.
-- **Test generation** — repository tests against an in-memory Drift database (including a
-  forced-failure case), bloc/cubit tests with `bloc_test`/`mocktail`, pure-function tests,
-  and widget tests.
-- **Documentation** — this README, and the design/plan documents referenced above.
+This project was built with [Claude Code](https://claude.com/claude-code) as an active
+development assistant, starting from a single comprehensive prompt describing the
+geo-fenced attendance system and a UI reference screenshot, then continuing through
+architecture, implementation, debugging, review, and documentation. Generative AI was used
+throughout for: understanding and breaking down the requirements; scaffolding the initial
+Flutter project structure; planning the Clean Architecture layers and BLoC/Cubit
+responsibilities; implementing the geofencing and location-tracking flows; handling
+location permissions and their edge cases; building the office location setup/edit flow
+and its password protection; implementing and refining the UI against the reference
+screenshot; reviewing and improving the implementation; generating Git commit messages;
+and writing this documentation.
 
 ### AI Skills Used
 
-- Flutter and Dart development
-- BLoC/Cubit state management
-- Clean/Layered Architecture
-- Dependency injection (`get_it` / `injectable`)
-- Local persistence design (Drift)
-- UI implementation and responsive/adaptive layout
 - Requirements analysis and task breakdown
-- Code generation (freezed, injectable, Drift)
-- Systematic debugging, including root-cause verification on a real device/simulator
-- Test generation (unit, BLoC, widget)
-- Git workflow and commit message generation
-- Technical documentation / README generation
+- Flutter/Dart development
+- BLoC/Cubit architecture
+- UI implementation
+- Location/geofencing implementation
+- Permission and edge-case handling
+- Code generation
+- Code refactoring
+- Debugging
+- Code review
+- Testing assistance
+- Git commit message generation
+- Technical documentation
 
-### Git Commit Messages
+### Essential Prompts
 
-This repository's commit history (56 commits) follows the **Conventional Commits**
-convention: `type(scope): description`, using `feat`, `fix`, `chore`, `test`, `style`,
-`docs`, and `perf`, most scoped to `(attendance)`. AI assistance was used to draft commit
-messages from the actual staged diff — summarizing the change and, where the reasoning
-wasn't obvious from the diff alone, the *why* behind it — which the developer then reviewed
-before committing. Representative examples actually present in this repository's history:
+A small set of representative prompts, rephrased from the actual development workflow:
+
+**1. Requirements & Implementation Planning**
+
+> Analyze the geo-fenced attendance requirements and UI reference. Break the requirements
+> into clear implementation tasks, identify the main user flows and edge cases, and
+> propose an implementation plan — ordered by architectural layer, with a verification
+> step per task — before making any code changes.
+
+**2. Project Architecture**
+
+> Design the Clean Architecture layers for the attendance feature: domain entities and
+> repository interfaces, data-layer implementations, and the BLoC/Cubit responsible for
+> each piece of presentation state. Keep the domain layer free of Flutter/service
+> dependencies and scope the implementation appropriately for the assessment.
+
+**3. Geo-Fencing & Attendance Logic**
+
+> Implement the attendance location-validation flow using the configured office location
+> and a 50-meter radius. Continuously track the user's distance from the office and only
+> allow attendance to be marked when the radius, the time window, and the not-already-
+> marked condition are all satisfied — re-validated independently of what the UI displays.
+
+**4. Location Permission & Edge Cases**
+
+> Implement location and permission handling covering precise-location requirements,
+> denied permissions, disabled location services, and unavailable position data. The
+> application should fail safely and never enable attendance when the user's location
+> can't be reliably determined.
+
+**5. Office Location Authorization**
+
+> Implement the office location edit flow so an already-configured location can't be
+> changed directly — require password verification first. Keep the authorization
+> intentionally hardcoded, since real authentication is out of scope for this assessment.
+
+**6. UI & Code Review**
+
+> Review the attendance screen against the UI reference and the requirements. Identify
+> inconsistencies, missing states, and usability issues, then propose focused fixes
+> without introducing unnecessary complexity.
+
+### AI-Assisted Git Workflow
+
+AI was used to help draft concise, meaningful Git commit messages based on the actual
+changes in each step, which kept the project history organized and each change easy to
+understand on its own. This repository's history follows the **Conventional Commits**
+convention (`type(scope): description`, using `feat`, `fix`, `chore`, `test`, `style`,
+`docs`, `perf`), which reflects the convention actually used — for example:
 
 ```text
 feat(attendance): show distance in km beyond 1000m, keep text inside the ring
 fix(attendance): map camera doesn't follow office location after editing
 test(attendance): add AttendanceBloc tests covering all block reasons and the edit-password flow
-docs: add attendance feature design and implementation plan
 ```
 
-### Essential Prompts
+### Developer Responsibility
 
-The prompts below are representative of the actual development workflow used to build this
-project — not verbatim transcripts, but illustrative of how each stage was driven.
-
-```text
-Prompt:
-"I want a single-office geofenced attendance app: onboarding requires precise
-location, an admin sets the office location once (editable via password),
-and the main screen shows live distance and gates Mark Attendance on a 50m
-radius and a fixed time window. Help me turn this into a design and a
-task-by-task implementation plan."
-
-Purpose:
-Used at the start of the project to convert requirements into a structured
-design document and an ordered, independently-verifiable implementation
-plan (domain -> data -> presentation -> tests).
-```
-
-```text
-Prompt:
-"Implement Task 14 from the plan: AttendanceBloc, wiring the office-location,
-live-position, and mark-attendance flows together, matching the event/state
-types already added in the previous task."
-
-Purpose:
-Used repeatedly to execute the implementation plan task-by-task, keeping
-each change reviewable and verified (flutter analyze + flutter test) before
-moving to the next.
-```
-
-```text
-Prompt:
-"When not locked I think there should not be lock icon on top of mark
-attendance button."
-
-Purpose:
-A real UX bug report from manual testing, used to drive a targeted fix
-(the icon ignored the canMark flag) plus a regression test locking in the
-three distinct icon states.
-```
-
-```text
-Prompt:
-"On real device map is not scrollable but in iOS simulator I am able to
-scroll the map using arrow key which it should not be."
-
-Purpose:
-Used to investigate a real device-vs-simulator behavior discrepancy;
-led to discovering flutter_map's keyboard panning is a separate
-mechanism from its gesture-interaction flags, and disabling it explicitly.
-```
-
-```text
-Prompt:
-"Add two different haptic feedbacks when in/out of range and one for
-successfully checking in. The Attendance screen should not be scrollable;
-for smaller screens the ring and spacing should shrink but not the map or
-button heights."
-
-Purpose:
-Used for a multi-part feature request combining new behavior (haptics)
-with a layout constraint (adaptive sizing without scrolling), requiring
-a short design check-in before implementation.
-```
-
-```text
-Prompt:
-"Add repository tests against an in-memory Drift database, including a
-forced-failure case for the CacheFailure path that's currently dead code."
-
-Purpose:
-Used to close a gap where a `catch` clause for storage failures was never
-actually exercised — resulted in a test that induces a real SQLite
-failure (dropping a table) rather than mocking one.
-```
-
-```text
-Prompt:
-"Inspect the entire Flutter project and update the root README.md so it
-serves as professional, assessment-ready documentation, accurately
-reflecting the actual architecture, dependencies, and AI usage — without
-inventing anything not present in the project."
-
-Purpose:
-Used to generate this document, grounded in an inspection of pubspec.yaml,
-the lib/ and test/ trees, git history, and the assets folder.
-```
-
-All AI-generated output — code, tests, and this document — was reviewed, run, and (for
-runtime behavior) manually verified against a real device or simulator by the developer
-before being committed.
+Generative AI was used as a development assistant for planning, implementation,
+debugging, review, and documentation — not as an autonomous replacement for engineering
+decisions. AI-generated suggestions and code were reviewed, adapted, tested, and validated
+throughout development, with final implementation decisions made by the developer.
 
 ## How to Run
 
