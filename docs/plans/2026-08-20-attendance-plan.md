@@ -1068,6 +1068,20 @@ git commit -m "feat(attendance): add Drift-backed local datasources"
 
 **Layer:** Data
 
+**Addendum (from Task 10 code review):** Task 10's `AttendanceLocalDataSourceImpl
+.markAttendance()` throws a bare `StateError('Attendance already marked today.')` (not a
+`CacheException`) when its transaction's internal check finds a same-day record already
+exists — this is the TOCTOU-race guard added in Task 10, and it's a real, reachable path
+(a UI double-tap racing ahead of the bloc's `isMarking` guard). `AttendanceRepositoryImpl
+.markAttendance()` below MUST catch `StateError` in addition to `CacheException` and map
+it to `Failure.validation(...)` (not `Failure.cache`, since this is a business-rule
+rejection, not a storage failure — consistent with how `MarkAttendance`'s own domain-layer
+pre-check already reports the common case via `Failure.validation`). Without this, a
+same-day double-write attempt throws uncaught past the `Either` boundary and crashes
+instead of surfacing as a normal error. See the corrected code block below (it already
+includes the extra `on StateError catch` clause — implement it as shown, don't use only
+the `on CacheException catch` form).
+
 **Files:**
 - Create: `lib/features/attendance/data/repositories/location_repository_impl.dart`
 - Create: `lib/features/attendance/data/repositories/office_location_repository_impl.dart`
@@ -1195,6 +1209,11 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
       return Right(model.toEntity());
     } on CacheException catch (e) {
       return Left(Failure.cache(message: e.message));
+    } on StateError catch (e) {
+      // Thrown by AttendanceLocalDataSourceImpl's transaction when it finds a
+      // same-day record already exists — a real race (double-tap racing ahead
+      // of the bloc's isMarking guard), not a storage failure.
+      return Left(Failure.validation(message: e.message));
     }
   }
 }
