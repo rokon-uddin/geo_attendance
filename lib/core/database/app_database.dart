@@ -3,14 +3,18 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
+import 'tables/attendance_records_table.dart';
+import 'tables/office_location_table.dart';
 
 part 'app_database.g.dart';
 
-// Temporary stub (tables removed with office_location scaffold) — Task 7
-// replaces this with the real singleton office + attendance tables.
-@DriftDatabase(tables: [])
+@DriftDatabase(tables: [OfficeLocations, AttendanceRecords])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
+
+  /// In-memory constructor for tests — avoids the path_provider platform
+  /// channel that the default constructor's file-backed connection needs.
+  AppDatabase.forTesting(super.executor);
 
   @override
   int get schemaVersion => 1;
