@@ -270,6 +270,14 @@ yours. The Simulator needs no signing setup.
 On first launch, grant **precise** location access when prompted (enable "Precise Location"
 in Settings if the OS only offers approximate access) to get past onboarding.
 
+> **⚠️ Debug bypass flag — check this before testing check-in behavior:**
+> [`AppConstants.debugBypassAttendanceRules`](lib/core/constants/app_constants.dart) is
+> set to **`true`** in this checkout. While it's `true` (and only in debug builds —
+> it's a no-op otherwise, gated by `kDebugMode`), the 09:00–10:30 check-in window is
+> lifted and the radius is widened from 50m to 200m, so you can reach the "Mark
+> Attendance" flow without being physically near the office or inside the real time
+> window. Set it to `false` to exercise the actual 50m/09:00–10:30 business rules.
+
 ### Running tests
 
 ```bash
@@ -279,7 +287,9 @@ flutter test
 
 No additional setup is required — repository tests run against an in-memory Drift
 database, and bloc/widget tests use `bloc_test`/`mocktail` fakes rather than real
-services.
+services. **Note:** with `debugBypassAttendanceRules = true` (see above), 2 tests that
+assert real window/radius behavior (`outsideWindow`, `outOfRange`) will fail, since
+`kDebugMode` is also true under `flutter test` — set the flag to `false` for a clean run.
 
 ## Screenshots
 
@@ -308,7 +318,5 @@ not oversights:
   "already marked today" guard.
 - The attendance radius (50m) and time window (09:00–10:30) are fixed constants, not
   user-configurable.
-- `AppConstants.debugBypassAttendanceRules` (default `true` in this checkout) widens the
-  radius and lifts the time window for local testing. It's a no-op outside debug builds
-  (gated by `kDebugMode`) regardless of its value, but note it also affects `flutter test`
-  results — flip it to `false` to run the suite against the real business rules.
+- `AppConstants.debugBypassAttendanceRules` is `true` in this checkout — see the callout
+  under [How to Run](#how-to-run) for what it does and why it matters for testing.
