@@ -3,10 +3,15 @@ class AppConstants {
 
   static const String appName = 'Geo Attendance';
 
-  /// Default geofence radius (meters) suggested when creating an office location.
-  static const double defaultGeofenceRadiusMeters = 100;
+  /// Maximum distance (meters) from the office within which attendance may be marked.
+  static const double attendanceRadiusMeters = 50;
 
-  /// Minimum horizontal accuracy (meters) a location fix must have to be
-  /// trusted for an attendance trigger.
-  static const double requiredLocationAccuracyMeters = 20;
+  /// Hardcoded authorization password for editing the office location.
+  /// Real authentication is out of scope for this assessment.
+  static const String officeEditPassword = 'admin123';
+
+  static const int attendanceWindowStartHour = 9;
+  static const int attendanceWindowStartMinute = 0;
+  static const int attendanceWindowEndHour = 10;
+  static const int attendanceWindowEndMinute = 30;
 }
