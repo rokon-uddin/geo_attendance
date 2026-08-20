@@ -7,7 +7,7 @@ class DistanceRing extends StatelessWidget {
   final bool inRange;
   final double size;
 
-  const DistanceRing({super.key, required this.distanceMeters, required this.inRange, this.size = 220});
+  const DistanceRing({super.key, required this.distanceMeters, required this.inRange, this.size = 180});
 
   @override
   Widget build(BuildContext context) {
@@ -53,14 +53,14 @@ class _RingPainter extends CustomPainter {
     final backgroundPaint = Paint()
       ..color = Colors.grey.shade300
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 12
+      ..strokeWidth = 8
       ..strokeCap = StrokeCap.round;
     canvas.drawCircle(center, radius, backgroundPaint);
 
     final foregroundPaint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 12
+      ..strokeWidth = 8
       ..strokeCap = StrokeCap.round;
     final sweep = 2 * math.pi * progress;
     canvas.drawArc(Rect.fromCircle(center: center, radius: radius), -math.pi / 2, sweep, false, foregroundPaint);

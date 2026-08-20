@@ -50,7 +50,7 @@ class RangeStatusBadge extends StatelessWidget {
                 children: [
                   Icon(Icons.circle, size: 8, color: color),
                   const SizedBox(width: 6),
-                  Text(label, style: TextStyle(color: color, fontWeight: FontWeight.bold)),
+                  Text(label, style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 12)),
                 ],
               ),
             ),

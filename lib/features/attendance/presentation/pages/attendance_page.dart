@@ -20,7 +20,7 @@ import '../widgets/range_status_badge.dart';
 /// available vertical space — never so small it's unusable, never larger
 /// than its original design size.
 const double _minRingSize = 100;
-const double _maxRingSize = 220;
+const double _maxRingSize = 180;
 
 /// Vertical space reserved (below the ring) for the range status badge and
 /// the padding around it, when computing how large the ring can be.
@@ -139,11 +139,12 @@ class _AttendanceView extends StatelessWidget {
                                     : () => _handleOfficeLocationTap(context, bloc, state),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: AppColors.primaryDark,
-                                  side: const BorderSide(color: AppColors.primaryDark),
+                                  side: const BorderSide(color: AppColors.primaryDark, width: 2),
                                 ),
-                                icon: Icon(state.officeLocation == null ? Icons.add : Icons.edit),
+                                icon: Icon(state.officeLocation == null ? Icons.add_circle_outline : Icons.edit),
                                 label: Text(
                                   state.officeLocation == null ? 'Set Office Location' : 'Edit Office Location',
+                                  style: const TextStyle(fontWeight: FontWeight.bold),
                                 ),
                               ),
                             ),
