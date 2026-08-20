@@ -9,11 +9,14 @@
 .DS_Store
 
 # IDE
-.idea/
+.idea/*
+!.idea/runConfigurations/
 *.iml
 *.ipr
 *.iws
-.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/extensions.json
 
 
 
