@@ -211,6 +211,13 @@ throughout development, with final implementation decisions made by the develope
 
 ## How to Run
 
+### Prebuilt APK (Android)
+
+A prebuilt debug APK is available for quick installation without building from source:
+[Download from Google Drive](https://drive.google.com/drive/folders/1Ul9d_QLKuiTOwWvILY838p4D_zirM0r4?usp=share_link).
+You'll need to allow installs from unknown sources on the device. See the debug-bypass
+callout below — it applies to this build as well.
+
 ### Prerequisites
 
 - Flutter SDK compatible with Dart `^3.13.0` (developed and verified against Flutter 3.47.0
