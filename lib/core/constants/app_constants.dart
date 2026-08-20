@@ -10,7 +10,7 @@ class AppConstants {
   /// needing to physically be at the office during the real window. Gated by
   /// [kDebugMode] as well, so it has no effect if accidentally left on in a
   /// release/profile build.
-  static const bool debugBypassAttendanceRules = false;
+  static const bool debugBypassAttendanceRules = true;
 
   static bool get _debugRulesBypassed => debugBypassAttendanceRules && kDebugMode;
 
