@@ -20,22 +20,38 @@ class DistanceRing extends StatelessWidget {
       child: CustomPaint(
         painter: _RingPainter(progress: progress, color: color),
         child: Center(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  distanceMeters == null ? '--' : '${distanceMeters!.toStringAsFixed(0)}m',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            // Keeps long distance text (e.g. switching to km) from reaching
+            // the ring's stroke — constrains the fit box to a safe inner
+            // width instead of letting it use the full square bounding box,
+            // and scales down further via FittedBox if it still overflows.
+            child: SizedBox(
+              width: size - 48,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      _formatDistance(distanceMeters),
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                    Text(inRange ? 'HERE' : 'AWAY', style: Theme.of(context).textTheme.labelMedium),
+                  ],
                 ),
-                Text(inRange ? 'HERE' : 'AWAY', style: Theme.of(context).textTheme.labelMedium),
-              ],
+              ),
             ),
           ),
         ),
       ),
     );
+  }
+
+  String _formatDistance(double? meters) {
+    if (meters == null) return '--';
+    if (meters > 1000) return '${(meters / 1000).toStringAsFixed(1)}km';
+    return '${meters.toStringAsFixed(0)}m';
   }
 }
 
