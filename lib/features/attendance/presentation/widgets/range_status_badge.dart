@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_constants.dart';
 import '../bloc/attendance_block_reason.dart';
 
 class RangeStatusBadge extends StatelessWidget {
@@ -9,14 +10,24 @@ class RangeStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final inRange = reason == AttendanceBlockReason.none || reason == AttendanceBlockReason.alreadyMarked;
-    final color = inRange ? Colors.green : Colors.red;
-    final label = inRange ? 'IN RANGE' : 'OUT OF RANGE';
+    // Each reason gets its own title — collapsing every blocked reason into
+    // a single "OUT OF RANGE" label misrepresented non-distance causes (e.g.
+    // outsideWindow) as a distance problem.
+    final (label, color) = switch (reason) {
+      AttendanceBlockReason.officeLocationNotSet => ('SETUP NEEDED', Colors.orange),
+      AttendanceBlockReason.positionUnavailable => ('NO SIGNAL', Colors.orange),
+      AttendanceBlockReason.outsideWindow => ('OUTSIDE WINDOW', Colors.red),
+      AttendanceBlockReason.outOfRange => ('OUT OF RANGE', Colors.red),
+      AttendanceBlockReason.alreadyMarked => ('CHECKED IN', Colors.green),
+      AttendanceBlockReason.none => ('IN RANGE', Colors.green),
+    };
     final message = switch (reason) {
       AttendanceBlockReason.officeLocationNotSet => 'Set the office location to start tracking your distance.',
       AttendanceBlockReason.positionUnavailable => 'Unable to determine your current location.',
       AttendanceBlockReason.outsideWindow => 'Attendance can only be marked between 09:00 AM and 10:30 AM.',
-      AttendanceBlockReason.outOfRange => 'Move within 50 meters of the designated office location to enable check-in.',
+      AttendanceBlockReason.outOfRange =>
+        'Move within ${AppConstants.attendanceRadiusMeters.toStringAsFixed(0)} meters of the designated office '
+            'location to enable check-in.',
       AttendanceBlockReason.alreadyMarked => 'You have already marked attendance today.',
       AttendanceBlockReason.none => 'You are within range. You can mark attendance now.',
     };
