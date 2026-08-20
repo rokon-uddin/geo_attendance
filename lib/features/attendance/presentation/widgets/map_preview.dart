@@ -89,6 +89,7 @@ class MapPreview extends StatefulWidget {
 class _MapPreviewState extends State<MapPreview> {
   static const double _zoom = 16;
 
+  final MapController _mapController = MapController();
   bool _showLabel = false;
   Timer? _hideTimer;
 
@@ -108,12 +109,19 @@ class _MapPreviewState extends State<MapPreview> {
         widget.longitude != oldWidget.longitude;
     if (officeChanged && widget.latitude != null && widget.longitude != null) {
       _revealLabel();
+      // MapOptions.initialCenter is only honored on the map's first mount —
+      // flutter_map ignores it on every subsequent rebuild by design, so
+      // editing the office location to a point outside the old viewport
+      // would move the marker's data but leave the camera looking at the
+      // old spot. Re-centering explicitly here is the fix.
+      _mapController.move(latlong.LatLng(widget.latitude!, widget.longitude!), _zoom);
     }
   }
 
   @override
   void dispose() {
     _hideTimer?.cancel();
+    _mapController.dispose();
     super.dispose();
   }
 
@@ -167,6 +175,7 @@ class _MapPreviewState extends State<MapPreview> {
             return Stack(
               children: [
                 FlutterMap(
+                  mapController: _mapController,
                   options: MapOptions(
                     initialCenter: center,
                     initialZoom: _zoom,
