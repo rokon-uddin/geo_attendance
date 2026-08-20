@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+// Temporary placeholder — Task 15 replaces this with the real permission-gate
+// redirect (LocationAccessCubit + onboarding/attendance routes).
 class AppRouter {
   AppRouter._();
 
@@ -9,7 +11,8 @@ class AppRouter {
     routes: [
       GoRoute(
         path: '/',
-        builder: (context, state) => const Scaffold(body: Center(child: CircularProgressIndicator())),
+        builder: (context, state) =>
+            const Scaffold(body: Center(child: CircularProgressIndicator())),
       ),
     ],
   );
