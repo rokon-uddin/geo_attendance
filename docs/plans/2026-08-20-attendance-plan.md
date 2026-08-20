@@ -1621,6 +1621,15 @@ in Tasks 21–22 below. Apply Tasks 16–22 (widgets + pages) before this one, o
 this one last within Phase 3 — either order is fine since nothing before it depends on
 the router.
 
+**Addendum (from Task 12 code review):** nothing in this plan re-checks location access
+after the app launches — if the user revokes precise location from OS Settings while the
+app is backgrounded, `LocationAccessCubit`'s state goes stale indefinitely and the router
+never redirects back to onboarding. `GeoAttendanceApp` below must be a `StatefulWidget`
+using `WidgetsBindingObserver` to call `locationAccessCubit.check()` on
+`AppLifecycleState.resumed` — this is also what makes the "Go to Settings" flow from the
+onboarding page actually work end-to-end (the user backgrounds the app to change the OS
+setting, then returns).
+
 **Implementation:**
 
 ```dart
@@ -1686,6 +1695,7 @@ class AppRouter {
 // lib/main.dart (full replacement)
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'core/constants/app_constants.dart';
 import 'core/di/injection.dart';
 import 'core/router/app_router.dart';
@@ -1698,20 +1708,50 @@ Future<void> main() async {
   runApp(GeoAttendanceApp(locationAccessCubit: getIt<LocationAccessCubit>()));
 }
 
-class GeoAttendanceApp extends StatelessWidget {
+class GeoAttendanceApp extends StatefulWidget {
   final LocationAccessCubit locationAccessCubit;
 
   const GeoAttendanceApp({super.key, required this.locationAccessCubit});
 
   @override
+  State<GeoAttendanceApp> createState() => _GeoAttendanceAppState();
+}
+
+class _GeoAttendanceAppState extends State<GeoAttendanceApp> with WidgetsBindingObserver {
+  late final GoRouter _router;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _router = AppRouter.create(widget.locationAccessCubit);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Precise location can be revoked from OS Settings while backgrounded —
+    // re-check on resume so the router redirect and onboarding UI reflect
+    // reality instead of staying on stale state indefinitely.
+    if (state == AppLifecycleState.resumed) {
+      widget.locationAccessCubit.check();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
-      value: locationAccessCubit,
+      value: widget.locationAccessCubit,
       child: MaterialApp.router(
         title: AppConstants.appName,
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
-        routerConfig: AppRouter.create(locationAccessCubit),
+        routerConfig: _router,
       ),
     );
   }

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LocationAccessState {
 
- bool get isChecking; int get attempt; LocationAccess? get access;
+ bool get isChecking; int get attempt; LocationAccess? get access; String? get error;
 /// Create a copy of LocationAccessState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,16 +26,16 @@ $LocationAccessStateCopyWith<LocationAccessState> get copyWith => _$LocationAcce
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocationAccessState&&(identical(other.isChecking, isChecking) || other.isChecking == isChecking)&&(identical(other.attempt, attempt) || other.attempt == attempt)&&(identical(other.access, access) || other.access == access));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocationAccessState&&(identical(other.isChecking, isChecking) || other.isChecking == isChecking)&&(identical(other.attempt, attempt) || other.attempt == attempt)&&(identical(other.access, access) || other.access == access)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isChecking,attempt,access);
+int get hashCode => Object.hash(runtimeType,isChecking,attempt,access,error);
 
 @override
 String toString() {
-  return 'LocationAccessState(isChecking: $isChecking, attempt: $attempt, access: $access)';
+  return 'LocationAccessState(isChecking: $isChecking, attempt: $attempt, access: $access, error: $error)';
 }
 
 
@@ -46,7 +46,7 @@ abstract mixin class $LocationAccessStateCopyWith<$Res>  {
   factory $LocationAccessStateCopyWith(LocationAccessState value, $Res Function(LocationAccessState) _then) = _$LocationAccessStateCopyWithImpl;
 @useResult
 $Res call({
- bool isChecking, int attempt, LocationAccess? access
+ bool isChecking, int attempt, LocationAccess? access, String? error
 });
 
 
@@ -63,12 +63,13 @@ class _$LocationAccessStateCopyWithImpl<$Res>
 
 /// Create a copy of LocationAccessState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isChecking = null,Object? attempt = null,Object? access = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isChecking = null,Object? attempt = null,Object? access = freezed,Object? error = freezed,}) {
   return _then(LocationAccessState(
 isChecking: null == isChecking ? _self.isChecking : isChecking // ignore: cast_nullable_to_non_nullable
 as bool,attempt: null == attempt ? _self.attempt : attempt // ignore: cast_nullable_to_non_nullable
 as int,access: freezed == access ? _self.access : access // ignore: cast_nullable_to_non_nullable
-as LocationAccess?,
+as LocationAccess?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -150,10 +151,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isChecking,  int attempt,  LocationAccess? access)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isChecking,  int attempt,  LocationAccess? access,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LocationAccessState() when $default != null:
-return $default(_that.isChecking,_that.attempt,_that.access);case _:
+return $default(_that.isChecking,_that.attempt,_that.access,_that.error);case _:
   return orElse();
 
 }
@@ -171,10 +172,10 @@ return $default(_that.isChecking,_that.attempt,_that.access);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isChecking,  int attempt,  LocationAccess? access)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isChecking,  int attempt,  LocationAccess? access,  String? error)  $default,) {final _that = this;
 switch (_that) {
 case _LocationAccessState():
-return $default(_that.isChecking,_that.attempt,_that.access);}
+return $default(_that.isChecking,_that.attempt,_that.access,_that.error);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -188,10 +189,10 @@ return $default(_that.isChecking,_that.attempt,_that.access);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isChecking,  int attempt,  LocationAccess? access)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isChecking,  int attempt,  LocationAccess? access,  String? error)?  $default,) {final _that = this;
 switch (_that) {
 case _LocationAccessState() when $default != null:
-return $default(_that.isChecking,_that.attempt,_that.access);case _:
+return $default(_that.isChecking,_that.attempt,_that.access,_that.error);case _:
   return null;
 
 }
@@ -203,12 +204,13 @@ return $default(_that.isChecking,_that.attempt,_that.access);case _:
 
 
 class _LocationAccessState implements LocationAccessState {
-  const _LocationAccessState({this.isChecking = true, this.attempt = 0, this.access});
+  const _LocationAccessState({this.isChecking = true, this.attempt = 0, this.access, this.error});
   
 
 @override@JsonKey() final  bool isChecking;
 @override@JsonKey() final  int attempt;
 @override final  LocationAccess? access;
+@override final  String? error;
 
 /// Create a copy of LocationAccessState
 /// with the given fields replaced by the non-null parameter values.
@@ -220,16 +222,16 @@ _$LocationAccessStateCopyWith<_LocationAccessState> get copyWith => __$LocationA
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocationAccessState&&(identical(other.isChecking, isChecking) || other.isChecking == isChecking)&&(identical(other.attempt, attempt) || other.attempt == attempt)&&(identical(other.access, access) || other.access == access));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocationAccessState&&(identical(other.isChecking, isChecking) || other.isChecking == isChecking)&&(identical(other.attempt, attempt) || other.attempt == attempt)&&(identical(other.access, access) || other.access == access)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isChecking,attempt,access);
+int get hashCode => Object.hash(runtimeType,isChecking,attempt,access,error);
 
 @override
 String toString() {
-  return 'LocationAccessState(isChecking: $isChecking, attempt: $attempt, access: $access)';
+  return 'LocationAccessState(isChecking: $isChecking, attempt: $attempt, access: $access, error: $error)';
 }
 
 
@@ -240,7 +242,7 @@ abstract mixin class _$LocationAccessStateCopyWith<$Res> implements $LocationAcc
   factory _$LocationAccessStateCopyWith(_LocationAccessState value, $Res Function(_LocationAccessState) _then) = __$LocationAccessStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isChecking, int attempt, LocationAccess? access
+ bool isChecking, int attempt, LocationAccess? access, String? error
 });
 
 
@@ -257,12 +259,13 @@ class __$LocationAccessStateCopyWithImpl<$Res>
 
 /// Create a copy of LocationAccessState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isChecking = null,Object? attempt = null,Object? access = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isChecking = null,Object? attempt = null,Object? access = freezed,Object? error = freezed,}) {
   return _then(_LocationAccessState(
 isChecking: null == isChecking ? _self.isChecking : isChecking // ignore: cast_nullable_to_non_nullable
 as bool,attempt: null == attempt ? _self.attempt : attempt // ignore: cast_nullable_to_non_nullable
 as int,access: freezed == access ? _self.access : access // ignore: cast_nullable_to_non_nullable
-as LocationAccess?,
+as LocationAccess?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

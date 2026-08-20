@@ -13,5 +13,6 @@ sealed class LocationAccessState with _$LocationAccessState {
     // "still denied" result and the UI wouldn't re-show the settings dialog.
     @Default(0) int attempt,
     LocationAccess? access,
+    String? error,
   }) = _LocationAccessState;
 }
