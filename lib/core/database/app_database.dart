@@ -3,12 +3,12 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
-import 'tables/departments_table.dart';
-import 'tables/office_locations_table.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [Departments, OfficeLocations])
+// Temporary stub (tables removed with office_location scaffold) — Task 7
+// replaces this with the real singleton office + attendance tables.
+@DriftDatabase(tables: [])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
