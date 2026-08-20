@@ -12,14 +12,7 @@ class OnboardingLocationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: BlocConsumer<LocationAccessCubit, LocationAccessState>(
-          listener: (context, state) {
-            if (state.isChecking) return;
-            final access = state.access;
-            if (access != null && access != LocationAccess.preciseGranted) {
-              _showAccessProblemDialog(context, access);
-            }
-          },
+        child: BlocBuilder<LocationAccessCubit, LocationAccessState>(
           builder: (context, state) {
             return Padding(
               padding: const EdgeInsets.all(24),
@@ -43,7 +36,7 @@ class OnboardingLocationPage extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton(
-                      onPressed: state.isChecking ? null : () => context.read<LocationAccessCubit>().request(),
+                      onPressed: state.isChecking ? null : () => _requestAccess(context),
                       child: state.isChecking
                           ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
                           : const Text('Enable Precise Location'),
@@ -56,6 +49,20 @@ class OnboardingLocationPage extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Only an explicit tap should surface the "still not granted" dialog. The
+  /// cubit also runs a silent check() on cold start (to seed the router's
+  /// onboarding-vs-attendance redirect) — that must not pop this dialog up
+  /// before the user has ever asked for access.
+  Future<void> _requestAccess(BuildContext context) async {
+    final cubit = context.read<LocationAccessCubit>();
+    await cubit.request();
+    if (!context.mounted) return;
+    final access = cubit.state.access;
+    if (access != null && access != LocationAccess.preciseGranted) {
+      _showAccessProblemDialog(context, access);
+    }
   }
 
   void _showAccessProblemDialog(BuildContext context, LocationAccess access) {
