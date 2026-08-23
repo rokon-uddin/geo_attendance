@@ -6,8 +6,8 @@ import '../../domain/entities/location_access.dart';
 import '../cubit/location_access_cubit.dart';
 import '../cubit/location_access_state.dart';
 
-class OnboardingLocationPage extends StatelessWidget {
-  const OnboardingLocationPage({super.key});
+class OnboardingLocationScreen extends StatelessWidget {
+  const OnboardingLocationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -54,9 +54,9 @@ class OnboardingLocationPage extends StatelessWidget {
   }
 
   /// Only an explicit tap should surface the "still not granted" dialog. The
-  /// cubit also runs a silent check() on cold start (to seed the router's
-  /// onboarding-vs-attendance redirect) — that must not pop this dialog up
-  /// before the user has ever asked for access.
+  /// cubit also runs a silent check() on cold start (to seed AppGate's
+  /// onboarding-vs-attendance screen selection) — that must not pop this
+  /// dialog up before the user has ever asked for access.
   Future<void> _requestAccess(BuildContext context) async {
     final cubit = context.read<LocationAccessCubit>();
     await cubit.request();

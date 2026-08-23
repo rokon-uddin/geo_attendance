@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Returns the entered password via `Navigator.pop(password)`; the caller
-/// (AttendancePage) is responsible for sending it to the bloc and showing
+/// (AttendanceScreen) is responsible for sending it to the bloc and showing
 /// the "incorrect password" error, since verification is async.
 class EditOfficeLocationDialog extends StatefulWidget {
   const EditOfficeLocationDialog({super.key});

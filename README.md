@@ -41,10 +41,10 @@ every call site instead of relying on uncaught throws.
 
 Dependency injection is handled by `get_it` + `injectable` (`@injectable`/`@lazySingleton`
 annotations, code-generated into `injection.config.dart`), so concrete implementations are
-wired up in one place and every other class depends on abstractions. Navigation uses
-`go_router` with a `redirect` callback driven by `LocationAccessCubit`'s state, so the
-onboarding-vs-attendance routing decision lives in one place rather than being scattered
-across screens.
+wired up in one place and every other class depends on abstractions. The onboarding-vs-
+attendance decision is driven by a parent bloc, `LocationAccessCubit`: a root-level
+`AppGate` widget watches its state and builds the correct screen directly (no router
+involved), so the decision lives in one place rather than being scattered across screens.
 
 **Data flow:** a widget dispatches an event to `AttendanceBloc` → the bloc calls a domain
 use case → the use case calls one or more repository interfaces → the repository
@@ -63,7 +63,6 @@ lib/
 │   ├── database/             # Drift AppDatabase + table definitions
 │   ├── di/                   # get_it + injectable setup (injection.dart, register_module.dart)
 │   ├── errors/                # Failure (freezed union) and Exception types
-│   ├── router/                # GoRouter config + permission-gate redirect
 │   ├── theme/                  # AppColors, AppTheme (Material 3 ColorScheme, button theming)
 │   ├── usecases/               # Shared UseCase<Type, Params> contract
 │   └── utils/                  # Clock (testable "now"), attendance window check, geo distance extension
@@ -80,8 +79,8 @@ lib/
 │       └── presentation/
 │           ├── bloc/           # AttendanceBloc, AttendanceEvent, AttendanceState, AttendanceBlockReason
 │           ├── cubit/          # LocationAccessCubit — app-wide permission gate
-│           ├── pages/          # OnboardingLocationPage, AttendancePage
-│           └── widgets/        # MapPreview, DistanceRing, RangeStatusBadge, MarkAttendanceCard, ...
+│           ├── screens/        # OnboardingLocationScreen, AttendanceScreen
+│           └── widgets/        # AppGate, MapPreview, DistanceRing, RangeStatusBadge, MarkAttendanceCard, ...
 ├── shared/widgets/            # Cross-feature reusable widgets
 └── main.dart                  # DI bootstrap + app entrypoint
 ```
@@ -91,8 +90,8 @@ lib/
 - **`LocationAccessCubit`** (`presentation/cubit/`) — a `@lazySingleton` shared across the
   whole app. Checks and requests precise-location permission, exposes `LocationAccess`
   state, and re-checks on every `AppLifecycleState.resumed` so revoking permission from OS
-  Settings while backgrounded is detected. Drives `AppRouter`'s redirect between the
-  onboarding and attendance routes.
+  Settings while backgrounded is detected. Drives `AppGate`'s page selection between the
+  onboarding and attendance screens.
 - **`AttendanceBloc`** (`presentation/bloc/`) — the main screen's state machine. On start,
   loads the persisted office location and today's attendance record, then subscribes to the
   live position stream. Recomputes an `AttendanceBlockReason` (`officeLocationNotSet`,

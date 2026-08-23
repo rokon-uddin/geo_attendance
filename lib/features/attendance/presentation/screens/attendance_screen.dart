@@ -29,8 +29,8 @@ const double _rangeBadgeReserve = 90;
 bool _isWithinRadius(AttendanceState state) =>
     state.distanceMeters != null && state.distanceMeters! <= AppConstants.attendanceRadiusMeters;
 
-class AttendancePage extends StatelessWidget {
-  const AttendancePage({super.key});
+class AttendanceScreen extends StatelessWidget {
+  const AttendanceScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
