@@ -16,15 +16,8 @@ import '../widgets/map_preview.dart';
 import '../widgets/mark_attendance_card.dart';
 import '../widgets/range_status_badge.dart';
 
-/// Minimum/maximum size the distance ring may be scaled to when adapting to
-/// available vertical space — never so small it's unusable, never larger
-/// than its original design size.
-const double _minRingSize = 100;
-const double _maxRingSize = 160;
-
-/// Vertical space reserved (below the ring) for the range status badge and
-/// the padding around it, when computing how large the ring can be.
-const double _rangeBadgeReserve = 90;
+/// Design size of the distance ring.
+const double _ringSize = 160;
 
 bool _isWithinRadius(AttendanceState state) =>
     state.distanceMeters != null && state.distanceMeters! <= AppConstants.attendanceRadiusMeters;
@@ -90,7 +83,7 @@ class _AttendanceView extends StatelessWidget {
               }
               final bloc = context.read<AttendanceBloc>();
 
-              return Padding(
+              return SingleChildScrollView(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,36 +145,30 @@ class _AttendanceView extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, constraints) {
-                          final ringSize = (constraints.maxHeight - _rangeBadgeReserve)
-                              .clamp(_minRingSize, _maxRingSize)
-                              .toDouble();
-
-                          // Center wraps the whole block because RangeStatusBadge's
-                          // FittedBox shrink-wraps to its own fixed width rather than
-                          // filling available width, so the composite (ring + badge)
-                          // needs explicit centering rather than relying on the
-                          // Column's cross-axis alignment alone.
-                          return Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                DistanceRing(
-                                  size: ringSize,
-                                  distanceMeters: state.distanceMeters,
-                                  inRange:
-                                      state.blockReason == AttendanceBlockReason.none ||
-                                      state.blockReason == AttendanceBlockReason.alreadyMarked,
-                                ),
-                                RangeStatusBadge(reason: state.blockReason),
-                              ],
+                    const SizedBox(height: 24),
+                    // SizedBox forces a tight width so Center actually centers
+                    // the block instead of shrink-wrapping to the left, since
+                    // the outer Column uses CrossAxisAlignment.start.
+                    SizedBox(
+                      width: double.infinity,
+                      child: Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            DistanceRing(
+                              size: _ringSize,
+                              distanceMeters: state.distanceMeters,
+                              inRange:
+                                  state.blockReason == AttendanceBlockReason.none ||
+                                  state.blockReason == AttendanceBlockReason.alreadyMarked,
                             ),
-                          );
-                        },
+                            const SizedBox(height: 16),
+                            RangeStatusBadge(reason: state.blockReason),
+                          ],
+                        ),
                       ),
                     ),
+                    const SizedBox(height: 24),
                     MarkAttendanceCard(
                       canMark: state.canMarkAttendance,
                       isMarking: state.isMarking,
